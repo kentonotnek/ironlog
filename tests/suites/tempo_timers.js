@@ -105,15 +105,16 @@
     advance(pacer, 1);
     eq('get ready 2', P(), ['GET READY', '2', '0 reps done']);
     advance(pacer, 2);
-    eq('down starts', P(), ['DOWN', '10', '0 reps done']);
+    eq('first phase starts: dots, no direction words', [...P(), $('pacer').dataset.phase], ['● ○', '10', '0 reps done', 'move']);
     advance(pacer, 9.5);
-    eq('down nearly over', P(), ['DOWN', '1', '0 reps done']);
+    eq('first phase nearly over', P(), ['● ○', '1', '0 reps done']);
     advance(pacer, 0.5);
-    eq('up starts', P(), ['UP', '10', '0 reps done']);
+    eq('second phase starts', P(), ['○ ●', '10', '0 reps done']);
     advance(pacer, 10);
-    eq('rep 1 counted at the end of up', P(), ['DOWN', '10', '1 rep done']);
+    eq('rep 1 counted at the end of the second phase', P(), ['● ○', '10', '1 rep done']);
     advance(pacer, 45);
-    eq('catches up after a long gap', P(), ['DOWN', '5', '3 reps done']);
+    eq('catches up after a long gap', P(), ['● ○', '5', '3 reps done']);
+    eq('no UP or DOWN anywhere on the pacer', /\b(UP|DOWN)\b/.test($('pacer').textContent), false);
     eq('done button offers the count', $('pacer-done').textContent, 'DONE · USE 3 REPS');
     // (the test steps the clock past "1", so only the "2" tick is seen; the long gap lands on one change)
     eq('cues: a tick in the lead-in, then one per change seen', cueLog, ['tick', 'phase:DOWN', 'phase:UP', 'phase:DOWN', 'phase:DOWN']);
@@ -125,6 +126,47 @@
     advance(pacer, 30);
     stopPacer(false);
     eq('cancel leaves reps alone', [$('pacer').classList.contains('open'), $('build-reps').value], [false, '']);
+
+    // Start delay and tone
+    eq('pacer choices offered, defaults selected',
+      [[...$('pacer-lead').options].map(o => o.textContent), [...$('pacer-tone').options].map(o => o.textContent), $('pacer-lead').value, $('pacer-tone').value],
+      [['None', '3 s', '5 s', '10 s', '15 s', '20 s', '30 s', '45 s', '60 s'], ['Beep', 'Soft', 'Click', 'Wood block', 'Bell', 'Double beep'], '3', 'beep']);
+    document.querySelector('.build-pacer-btn').click();
+    advance(pacer, 1);
+    $('pacer-lead').value = '10'; $('pacer-lead').dispatchEvent(new Event('change'));
+    eq('a new delay during get ready restarts the countdown', P(), ['GET READY', '10', '0 reps done']);
+    advance(pacer, 9);
+    eq('still getting ready', P()[0], 'GET READY');
+    advance(pacer, 1);
+    eq('first rep starts after the new delay', P(), ['● ○', '10', '0 reps done']);
+    $('pacer-lead').value = '5'; $('pacer-lead').dispatchEvent(new Event('change'));
+    eq('a new delay once reps have started is kept for next time', [P()[0], settings.pacerLead], ['● ○', 5]);
+    cueLog.length = 0;
+    $('pacer-tone').value = 'bell'; $('pacer-tone').dispatchEvent(new Event('change'));
+    eq('tone used for the running pacer and kept', [pacer.cfg.tone, settings.pacerTone], ['bell', 'bell']);
+    advance(pacer, 10);
+    eq('change cue still logged', cueLog, ['phase:UP']);
+    stopPacer(false);
+    eq('choices saved with the settings (so backups carry them)',
+      [JSON.parse(localStorage.getItem('ironlog_settings')).pacerLead, JSON.parse(localStorage.getItem('ironlog_settings')).pacerTone, buildBackup().settings.pacerTone],
+      [5, 'bell', 'bell']);
+    document.querySelector('.build-pacer-btn').click();
+    eq('next pacer uses the saved choices', [P()[1], pacer.cfg.tone, $('pacer-lead').value, $('pacer-tone').value], ['5', 'bell', '5', 'bell']);
+    stopPacer(false);
+
+    cueLog.length = 0;
+    setPacerLead(0);
+    document.querySelector('.build-pacer-btn').click();
+    eq('no delay: first phase straight away, with its cue', [P()[0], cueLog], ['● ○', ['phase:DOWN']]);
+    stopPacer(false);
+
+    setPacerLead(7); setPacerTone('kazoo');
+    eq('values not on offer are refused', [settings.pacerLead, settings.pacerTone], [0, 'bell']);
+    localStorage.setItem('ironlog_settings', JSON.stringify({ ...settings, pacerLead: 'x', pacerTone: 'kazoo' }));
+    settings.pacerLead = 3; settings.pacerTone = 'beep';
+    loadSettings();
+    eq('bad saved values fall back', [settings.pacerLead, settings.pacerTone], [3, 'beep']);
+    saveSettings();
     builderClear();
 
     // ═══ Timer tab ═══

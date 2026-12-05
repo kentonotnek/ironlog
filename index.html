@@ -806,9 +806,30 @@ canvas#chart {
   max-width: 320px;
 }
 
-/* The effort phases take the accent colour; holds and rests stay quiet */
-#pacer[data-phase="up"] #pacer-phase,
-#pacer[data-phase="down"] #pacer-phase,
+.pacer-opts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #999;
+}
+
+.pacer-opts label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pacer-opts select {
+  width: auto;
+}
+
+/* Once reps are running the pacer shows one dot per phase, in the accent colour;
+   the interval timer's work phase does the same */
+#pacer[data-phase="move"] #pacer-phase,
 .timer-display[data-phase="work"] .timer-phase {
   color: var(--accent);
 }
@@ -1842,6 +1863,7 @@ body.light #pacer-phase,
 body.light .timer-phase,
 body.light .timer-sub,
 body.light .timer-fields,
+body.light .pacer-opts,
 body.light .timer-sound {
   color: #666;
 }
@@ -1850,8 +1872,7 @@ body.light #pacer-reps {
   color: #333;
 }
 
-body.light #pacer[data-phase="up"] #pacer-phase,
-body.light #pacer[data-phase="down"] #pacer-phase,
+body.light #pacer[data-phase="move"] #pacer-phase,
 body.light .timer-display[data-phase="work"] .timer-phase,
 body.light .build-pacer-btn {
   color: #3a7000;
@@ -2252,6 +2273,10 @@ body.light #build-date {
   <div id="pacer-reps">0 reps done</div>
   <button type="button" id="pacer-done" class="timer-btn primary" onclick="stopPacer(true)">DONE</button>
   <button type="button" class="timer-btn" onclick="stopPacer(false)">CANCEL</button>
+  <div class="pacer-opts">
+    <label>START DELAY <select id="pacer-lead" class="build-input-sm" onchange="setPacerLead(this.value)" aria-label="seconds to get into position before the first rep"></select></label>
+    <label>TONE <select id="pacer-tone" class="build-input-sm" onchange="setPacerTone(this.value)" aria-label="sound at each change of direction"></select></label>
+  </div>
   <label class="timer-sound"><input type="checkbox" class="sound-toggle" onchange="setSound(this.checked)" checked /> Beeps</label>
 </div>
 
@@ -2847,7 +2872,12 @@ function computeProgress(sessions, ex) {
 }
 
 // ── SETTINGS ─────────────────────────────────────────────────────────────────
-let settings = { theme: 'dark', accent: 'yellow', accentColor: '#E8FF47', accentPress: '#d4eb3f', font: 'mono', size: 'md', unit: 'lbs' };
+let settings = { theme: 'dark', accent: 'yellow', accentColor: '#E8FF47', accentPress: '#d4eb3f', font: 'mono', size: 'md', unit: 'lbs', pacerLead: 3, pacerTone: 'beep' };
+
+// Rep pacer choices: seconds to get into position before the first rep, and the
+// sound played at each change of direction (see TONE_NOTES)
+const PACER_LEADS = [0, 3, 5, 10, 15, 20, 30, 45, 60];
+const PACER_TONES = { beep: 'Beep', soft: 'Soft', click: 'Click', wood: 'Wood block', bell: 'Bell', double: 'Double beep' };
 
 function hexToRgba(hex, a) {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -2876,6 +2906,8 @@ function loadSettings() {
       if (VALID_FONTS.includes(parsed.font)) settings.font = parsed.font;
       if (VALID_SIZES.includes(parsed.size)) settings.size = parsed.size;
       if (VALID_UNITS.includes(parsed.unit)) settings.unit = parsed.unit;
+      if (PACER_LEADS.includes(parsed.pacerLead)) settings.pacerLead = parsed.pacerLead;
+      if (Object.prototype.hasOwnProperty.call(PACER_TONES, parsed.pacerTone)) settings.pacerTone = parsed.pacerTone;
     }
   } catch(e) {}
 }
@@ -3289,26 +3321,47 @@ soundOn = Store.get(SOUND_KEY) !== '0';
 let audioCtx = null;
 const cueLog = []; // recent cues, newest last
 
-function cue(kind, label) {
+// The pacer's tones, as notes: [frequency Hz, length s, wave, start offset s, volume]
+const TONE_NOTES = {
+  beep:   [[880, 0.2, 'sine']],
+  soft:   [[440, 0.35, 'sine', 0, 0.18]],
+  click:  [[1800, 0.03, 'square', 0, 0.12]],
+  wood:   [[1250, 0.07, 'triangle', 0, 0.35]],
+  bell:   [[1320, 0.9, 'sine', 0, 0.2], [2640, 0.5, 'sine', 0, 0.06]],
+  double: [[988, 0.08, 'sine'], [988, 0.08, 'sine', 0.13]],
+};
+
+function playNotes(notes) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    notes.forEach(([freq, dur, wave, at = 0, vol = 0.25]) => {
+      const t0 = audioCtx.currentTime + at;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = wave;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol, t0);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur);
+    });
+  } catch(e) {}
+}
+
+// tone: the pacer's chosen sound for a phase change; without it the interval
+// timer's sounds are used (higher pitch for work, lower for rest)
+function cue(kind, label, tone) {
   cueLog.push(label ? `${kind}:${label}` : kind);
   if (cueLog.length > 60) cueLog.shift();
   try { if (navigator.vibrate) navigator.vibrate(kind === 'tick' ? 40 : kind === 'done' ? [200, 100, 200] : 150); } catch(e) {}
   if (!soundOn) return;
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    // Higher pitch for the effort phases, lower for the others
-    osc.frequency.value = kind === 'tick' ? 660 : kind === 'done' ? 520 : (label === 'UP' || label === 'WORK') ? 880 : 587;
-    const dur = kind === 'tick' ? 0.08 : kind === 'done' ? 0.6 : 0.2;
-    gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + dur);
-  } catch(e) {}
+  if (kind === 'phase' && TONE_NOTES[tone]) return playNotes(TONE_NOTES[tone]);
+  const freq = kind === 'tick' ? 660 : kind === 'done' ? 520 : label === 'WORK' ? 880 : 587;
+  const dur = kind === 'tick' ? 0.08 : kind === 'done' ? 0.6 : 0.2;
+  playNotes([[freq, dur, 'sine']]);
 }
 
 function setSound(on) {
@@ -3352,7 +3405,7 @@ function makeRunner(cfg, onUpdate) {
     const key = st.done ? 'done' : st.lead ? 'lead' : `${st.round}:${st.phase}`;
     const sec = Math.ceil(st.remaining);
     if (key !== r.lastKey) {
-      if (r.lastKey !== '') cue(st.done ? 'done' : 'phase', st.done ? '' : cfg.phases[st.phase].label);
+      if (r.lastKey !== '' || key !== 'lead') cue(st.done ? 'done' : 'phase', st.done ? '' : cfg.phases[st.phase].label, cfg.tone);
       r.lastKey = key;
       r.lastSec = sec;
     } else if (sec !== r.lastSec) {
@@ -3386,16 +3439,22 @@ function builderStartPacer() {
   const entry = state.builder.exercises[state.builder.activeIdx];
   if (!entry || !entry.tempo || pacer) return;
   document.getElementById('pacer-title').textContent = `${nextSetSlot(entry).name}`;
-  pacer = makeRunner({ phases: tempoPhases(entry.tempo), rounds: Infinity, lead: 3 }, renderPacer);
+  syncPacerOpts();
+  pacer = makeRunner({ phases: tempoPhases(entry.tempo), rounds: Infinity, lead: settings.pacerLead, tone: settings.pacerTone }, renderPacer);
   document.getElementById('pacer').classList.add('open');
   pacer.start();
 }
 
+// Which phase of the rep is running, as dots (● ○). Words like UP and DOWN are
+// not shown: which way a phase goes depends on the exercise.
+function pacerDots(cfg, phase) {
+  return cfg.phases.map((p, i) => i === phase ? '●' : '○').join(' ');
+}
+
 function renderPacer(st) {
-  const label = st.lead ? 'GET READY' : pacer.cfg.phases[st.phase].label;
   const box = document.getElementById('pacer');
-  box.dataset.phase = st.lead ? 'lead' : label.toLowerCase();
-  document.getElementById('pacer-phase').textContent = label;
+  box.dataset.phase = st.lead ? 'lead' : 'move';
+  document.getElementById('pacer-phase').textContent = st.lead ? 'GET READY' : pacerDots(pacer.cfg, st.phase);
   document.getElementById('pacer-count').textContent = Math.ceil(st.remaining);
   document.getElementById('pacer-reps').textContent = `${st.round} rep${st.round === 1 ? '' : 's'} done`;
   document.getElementById('pacer-done').textContent = st.round > 0 ? `DONE · USE ${st.round} REP${st.round === 1 ? '' : 'S'}` : 'DONE';
@@ -3411,6 +3470,41 @@ function stopPacer(useReps) {
   document.getElementById('pacer').classList.remove('open');
   const r = document.getElementById('build-reps');
   if (useReps && reps > 0 && r) { r.value = reps; saveBuilder(); }
+}
+
+function syncPacerOpts() {
+  const lead = document.getElementById('pacer-lead');
+  const tone = document.getElementById('pacer-tone');
+  if (!lead.options.length) {
+    lead.innerHTML = PACER_LEADS.map(n => `<option value="${n}">${n ? n + ' s' : 'None'}</option>`).join('');
+    tone.innerHTML = Object.entries(PACER_TONES).map(([k, name]) => `<option value="${k}">${name}</option>`).join('');
+  }
+  lead.value = String(settings.pacerLead);
+  tone.value = settings.pacerTone;
+}
+
+// A new start delay is kept for next time. If the pacer is still counting down
+// to the first rep, the countdown starts again at the new length.
+function setPacerLead(value) {
+  const n = Number(value);
+  if (!PACER_LEADS.includes(n)) return;
+  settings.pacerLead = n;
+  saveSettings();
+  if (pacer && runnerState(pacer.cfg, pacer.elapsed()).lead) {
+    const cfg = { ...pacer.cfg, lead: n };
+    pacer.pause();
+    pacer = makeRunner(cfg, renderPacer);
+    pacer.start();
+  }
+}
+
+// A new tone is used from the next change on, and played once so it can be heard
+function setPacerTone(value) {
+  if (!Object.prototype.hasOwnProperty.call(PACER_TONES, value)) return;
+  settings.pacerTone = value;
+  saveSettings();
+  if (pacer) pacer.cfg.tone = value;
+  playNotes(TONE_NOTES[value]);
 }
 
 function builderOpenTempo(exIdx) {
