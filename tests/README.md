@@ -27,6 +27,7 @@ Needs Chrome or Chromium and `python3`. If Chrome is not on the path, set
 | `tempo_timers` | Tempo, rep pacer, interval timer, stopwatch |
 | `templates_calendar` | Templates, calendar, planning, Google link, calendar file |
 | `storage_backup` | Storage layer, backup, restore, safety copies |
+| `packaged_app` | Hooks used by the Android app: Back button, save dialog, theme |
 
 ## Writing a suite
 

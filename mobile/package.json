@@ -1,0 +1,18 @@
+{
+  "name": "ironlog-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Android wrapper around ../index.html",
+  "scripts": {
+    "web": "node build-web.js",
+    "sync": "node build-web.js && cap sync android"
+  },
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

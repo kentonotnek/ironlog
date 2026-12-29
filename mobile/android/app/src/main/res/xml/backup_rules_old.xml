@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same rule in the format used by Android 11 and older -->
+<full-backup-content>
+    <include domain="file" path="ironlog/" />
+</full-backup-content>
