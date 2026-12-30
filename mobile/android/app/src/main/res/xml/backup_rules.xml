@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android's own backup (Google account, or phone to phone): only the saved data -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="ironlog/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="ironlog/" />
+    </device-transfer>
+</data-extraction-rules>

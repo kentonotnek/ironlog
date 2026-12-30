@@ -1,0 +1,7 @@
+{
+  "appId": "dev.placeholder.ironlog",
+  "appName": "Iron Log",
+  "webDir": "www",
+  "backgroundColor": "#0f0f0f",
+  "android": { "allowMixedContent": false }
+}

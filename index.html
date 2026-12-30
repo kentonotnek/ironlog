@@ -2921,6 +2921,7 @@ function applySettings() {
   const root = document.documentElement;
   // theme
   b.classList.toggle('light', settings.theme === 'light');
+  if (window.IRONLOG_SHELL) IRONLOG_SHELL.theme(settings.theme === 'light');
   // accent (dark mode only — light mode uses hardcoded green via CSS)
   if (settings.theme !== 'light') {
     root.style.setProperty('--accent', settings.accentColor);
@@ -2982,6 +2983,16 @@ function openSettings() {
 function closeSettings() {
   document.getElementById('settings-overlay').classList.remove('open');
   document.getElementById('settings-drawer').classList.remove('open');
+}
+
+// The phone's Back button (called by the Android app). Closes what is open, then
+// goes back to the Log tab. Returns false when there is nothing left to close.
+function handleBack() {
+  if (pacer) { stopPacer(false); return true; }
+  if (document.getElementById('settings-drawer').classList.contains('open')) { closeSettings(); return true; }
+  const log = document.querySelector('#tabs .tab-btn');
+  if (!log.classList.contains('active')) { log.click(); return true; }
+  return false;
 }
 
 function setTheme(t) { settings.theme = t; saveSettings(); applySettings(); }
@@ -4163,13 +4174,7 @@ function buildIcs() {
 }
 
 function exportIcs() {
-  const blob = new Blob([buildIcs()], { type: 'text/calendar' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'iron-log-calendar.ics';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 100);
+  downloadText('iron-log-calendar.ics', buildIcs(), 'text/calendar');
 }
 
 // ── CALENDAR (third mode of the Log tab) ─────────────────────────────────────
@@ -4268,7 +4273,16 @@ const SNAP_MAX_CHARS = 1500000; // and how much room they may take in total
 const SNAP_DAILY_MS = 20 * 60 * 60 * 1000;
 let storagePersisted = null;    // true/false once the browser has told us; null = unknown
 
+// In a packaged app (window.IRONLOG_SHELL) this opens the system's save dialog and
+// returns a promise: true once saved, false if cancelled or failed. A browser
+// download gives no answer, so there it returns nothing.
 function downloadText(name, text, type) {
+  if (window.IRONLOG_SHELL) {
+    return IRONLOG_SHELL.saveFile(name, text, type).catch(() => {
+      showToast('Could not save the file. Try another place.');
+      return false;
+    });
+  }
   const blob = new Blob([text], { type });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -4304,7 +4318,8 @@ async function backupNow() {
       if (e && e.name === 'AbortError') return; // the user closed the share sheet
     }
   }
-  downloadText(name, text, 'application/json');
+  const saving = downloadText(name, text, 'application/json');
+  if (saving && !(await saving)) return;
   markBackedUp();
 }
 
@@ -4468,6 +4483,7 @@ function renderData() {
     last ? `Last backup: ${fmtStampDay(last)}` : 'Last backup: never. A backup file is the only copy outside this device.',
   ];
   if (Store.failing()) lines.push('⚠ Changes are NOT being saved: storage is full or blocked. Back up now.');
+  else if (window.IRONLOG_BACKEND) lines.push('Storage: saved as files in the app.');
   else if (storagePersisted === true) lines.push('Storage: protected from automatic clearing.');
   else if (storagePersisted === false) lines.push('Storage: the browser may clear this data if the device runs low on space.');
   status.innerHTML = lines.map(l => `<div${l.startsWith('⚠') ? ' class="warn"' : ''}>${esc(l)}</div>`).join('');
