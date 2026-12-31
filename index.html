@@ -13,7 +13,18 @@
   --accent-press: #d4eb3f;
   --accent-dim: rgba(232, 255, 71, 0.4);
   --accent-faint: rgba(232, 255, 71, 0.06);
+  --on-accent: #000;
   --font: 'Courier New', monospace;
+  /* Every grey in the app, named by its value at normal brightness and contrast.
+     applySettings() recomputes them (see toneGrey), so never write a grey literally. */
+  --g-00: #000000; --g-0f: #0f0f0f; --g-11: #111111; --g-12: #121212;
+  --g-14: #141414; --g-18: #181818; --g-1a: #1a1a1a; --g-1e: #1e1e1e;
+  --g-22: #222222; --g-26: #262626; --g-2a: #2a2a2a; --g-33: #333333;
+  --g-44: #444444; --g-55: #555555; --g-66: #666666; --g-77: #777777;
+  --g-88: #888888; --g-99: #999999; --g-aa: #aaaaaa; --g-bb: #bbbbbb;
+  --g-cc: #cccccc; --g-d0: #d0d0d0; --g-dd: #dddddd; --g-e0: #e0e0e0;
+  --g-e8: #e8e8e8; --g-ee: #eeeeee; --g-f0: #f0f0f0; --g-f3: #f3f3f3;
+  --g-f4: #f4f4f4; --g-f8: #f8f8f8; --g-fa: #fafafa; --g-ff: #ffffff;
 }
 
 * {
@@ -24,8 +35,8 @@
 }
 
 body {
-  background: #0f0f0f;
-  color: #e8e8e8;
+  background: var(--g-0f);
+  color: var(--g-e8);
   font-family: var(--font);
   min-height: 100vh;
   padding-bottom: 80px;
@@ -41,17 +52,22 @@ textarea {
   -webkit-appearance: none;
 }
 
+::placeholder {
+  color: var(--g-77);
+  opacity: 1;
+}
+
 ::-webkit-scrollbar {
   width: 3px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #555;
+  background: var(--g-55);
 }
 
 #header {
   padding: 20px 16px 12px;
-  border-bottom: 1px solid #2a2a2a;
+  border-bottom: 1px solid var(--g-2a);
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -67,12 +83,12 @@ textarea {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.5px;
-  color: #fff;
+  color: var(--g-ff);
 }
 
 #subtitle {
   font-size: 10px;
-  color: #999;
+  color: var(--g-99);
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -95,9 +111,9 @@ textarea {
 
 #export-btn {
   background: none;
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--g-2a);
   border-radius: 4px;
-  color: #999;
+  color: var(--g-99);
   font-size: 10px;
   padding: 4px 8px;
   letter-spacing: 1px;
@@ -105,9 +121,9 @@ textarea {
 
 #settings-btn {
   background: none;
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--g-2a);
   border-radius: 4px;
-  color: #999;
+  color: var(--g-99);
   font-size: 10px;
   padding: 4px 8px;
   letter-spacing: 1px;
@@ -117,7 +133,7 @@ textarea {
 
 #tabs {
   display: flex;
-  border-bottom: 1px solid #2a2a2a;
+  border-bottom: 1px solid var(--g-2a);
   padding: 0 8px;
   overflow-x: auto;
 }
@@ -131,7 +147,7 @@ textarea {
   font-size: 11px;
   letter-spacing: 0.3px;
   text-transform: uppercase;
-  color: #999;
+  color: var(--g-99);
   border-bottom: 2px solid transparent;
   white-space: nowrap;
   transition: color 0.15s;
@@ -156,7 +172,7 @@ textarea {
 
 /* LOG PANEL */
 .hint {
-  color: #aaa;
+  color: var(--g-aa);
   font-size: 11px;
   line-height: 1.9;
   margin-bottom: 14px;
@@ -169,10 +185,10 @@ textarea {
 #log-input {
   width: 100%;
   min-height: 180px;
-  background: #181818;
-  border: 1px solid #2a2a2a;
+  background: var(--g-18);
+  border: 1px solid var(--g-2a);
   border-radius: 8px;
-  color: #ddd;
+  color: var(--g-dd);
   font-size: 13px;
   padding: 12px;
   resize: vertical;
@@ -182,7 +198,7 @@ textarea {
 
 #add-btn {
   background: var(--accent);
-  color: #000;
+  color: var(--on-accent);
   border: none;
   border-radius: 6px;
   padding: 10px 22px;
@@ -204,21 +220,13 @@ textarea {
   opacity: 1;
 }
 
-#full-log-label {
-  font-size: 10px;
-  color: #888;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin: 24px 0 8px;
-}
-
 #raw-log {
   width: 100%;
-  min-height: 240px;
-  background: #111;
-  border: 1px solid #2a2a2a;
+  min-height: 55vh;
+  background: var(--g-11);
+  border: 1px solid var(--g-2a);
   border-radius: 8px;
-  color: #aaa;
+  color: var(--g-aa);
   font-size: 11px;
   padding: 12px;
   resize: vertical;
@@ -226,10 +234,38 @@ textarea {
   display: block;
 }
 
+#format-help {
+  margin-top: 18px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--g-aa);
+}
+
+#format-help summary {
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+#format-help dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 14px;
+  margin-top: 10px;
+}
+
+#format-help dt {
+  color: var(--accent);
+}
+
+body.light #format-help {
+  color: var(--g-55);
+}
+
 /* PRs PANEL */
 .section-label {
   font-size: 10px;
-  color: #999;
+  color: var(--g-99);
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 12px;
@@ -242,8 +278,8 @@ textarea {
 }
 
 .pr-row {
-  background: #181818;
-  border: 1px solid #2a2a2a;
+  background: var(--g-18);
+  border: 1px solid var(--g-2a);
   border-radius: 6px;
   padding: 11px 13px;
   display: flex;
@@ -255,7 +291,7 @@ textarea {
 }
 
 .pr-row:active {
-  background: #1e1e1e;
+  background: var(--g-1e);
 }
 
 .pr-bar {
@@ -269,7 +305,7 @@ textarea {
 
 .pr-name {
   font-size: 12px;
-  color: #eee;
+  color: var(--g-ee);
   font-weight: 600;
   position: relative;
 }
@@ -289,13 +325,13 @@ textarea {
 
 .pr-weight-unit {
   font-size: 10px;
-  color: #999;
+  color: var(--g-99);
   font-weight: 400;
 }
 
 .pr-meta {
   font-size: 10px;
-  color: #888;
+  color: var(--g-88);
   margin-top: 1px;
 }
 
@@ -308,9 +344,9 @@ textarea {
 }
 
 .ex-btn {
-  background: #181818;
-  color: #aaa;
-  border: 1px solid #2a2a2a;
+  background: var(--g-18);
+  color: var(--g-aa);
+  border: 1px solid var(--g-2a);
   border-radius: 4px;
   padding: 4px 9px;
   font-size: 11px;
@@ -319,7 +355,7 @@ textarea {
 
 .ex-btn.active {
   background: var(--accent);
-  color: #000;
+  color: var(--on-accent);
   border-color: var(--accent);
   font-weight: 700;
 }
@@ -327,13 +363,13 @@ textarea {
 #progress-title {
   font-size: 15px;
   font-weight: 700;
-  color: #fff;
+  color: var(--g-ff);
   margin-bottom: 2px;
 }
 
 #progress-sub {
   font-size: 10px;
-  color: #999;
+  color: var(--g-99);
   margin-bottom: 16px;
 }
 
@@ -351,7 +387,7 @@ canvas#chart {
 
 #sets-label {
   font-size: 10px;
-  color: #888;
+  color: var(--g-88);
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 8px;
@@ -363,23 +399,23 @@ canvas#chart {
 
 #sets-list .set-date {
   font-size: 10px;
-  color: #999;
+  color: var(--g-99);
   margin-bottom: 3px;
 }
 
 .set-chip {
   display: inline-block;
-  background: #1a1a1a;
-  border: 1px solid #2a2a2a;
+  background: var(--g-1a);
+  border: 1px solid var(--g-2a);
   border-radius: 3px;
   padding: 2px 6px;
   font-size: 11px;
   margin: 2px 2px 0 0;
-  color: #bbb;
+  color: var(--g-bb);
 }
 
 #no-data {
-  color: #999;
+  color: var(--g-99);
   font-size: 12px;
   margin-top: 16px;
 }
@@ -387,7 +423,7 @@ canvas#chart {
 /* LOG MODE TOGGLE */
 #log-mode-toggle {
   display: flex;
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--g-2a);
   border-radius: 6px;
   overflow: hidden;
   margin-bottom: 16px;
@@ -397,17 +433,18 @@ canvas#chart {
 .mode-btn {
   background: none;
   border: none;
-  padding: 7px 18px;
+  padding: 7px 7px;   /* four buttons fit a phone, also at the large text size */
   font-size: 11px;
-  letter-spacing: 1.5px;
-  color: #999;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  color: var(--g-99);
   font-family: var(--font);
   cursor: pointer;
 }
 
 .mode-btn.active {
   background: var(--accent);
-  color: #000;
+  color: var(--on-accent);
   font-weight: 700;
 }
 
@@ -418,7 +455,7 @@ canvas#chart {
   left: 50%;
   transform: translate(-50%, -160%);
   background: var(--accent);
-  color: #000;
+  color: var(--on-accent);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -443,7 +480,7 @@ canvas#chart {
 .data-status {
   font-size: 11px;
   line-height: 1.7;
-  color: #999;
+  color: var(--g-99);
   margin-bottom: 10px;
 }
 
@@ -456,9 +493,9 @@ canvas#chart {
   align-items: center;
   gap: 10px;
   padding: 7px 0;
-  border-bottom: 1px solid #262626;
+  border-bottom: 1px solid var(--g-26);
   font-size: 11px;
-  color: #ccc;
+  color: var(--g-cc);
 }
 
 .snap-main {
@@ -469,7 +506,7 @@ canvas#chart {
 .snap-sub {
   font-size: 10px;
   line-height: 1.5;
-  color: #888;
+  color: var(--g-88);
 }
 
 /* TEMPLATES */
@@ -496,7 +533,7 @@ canvas#chart {
   align-items: center;
   gap: 10px;
   padding: 8px 0;
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid var(--g-22);
 }
 
 .tpl-main {
@@ -507,7 +544,7 @@ canvas#chart {
 .tpl-sub {
   font-size: 10px;
   line-height: 1.5;
-  color: #999;
+  color: var(--g-99);
   margin-top: 2px;
 }
 
@@ -521,7 +558,7 @@ canvas#chart {
   display: block;
   background: none;
   border: none;
-  color: #777;
+  color: var(--g-77);
   font-size: 9px;
   letter-spacing: 1px;
   font-family: var(--font);
@@ -533,7 +570,7 @@ canvas#chart {
   font-size: 11px;
   font-style: italic;
   line-height: 1.5;
-  color: #aaa;
+  color: var(--g-aa);
   padding: 1px 0 3px;
 }
 
@@ -554,11 +591,11 @@ canvas#chart {
   margin-bottom: 6px;
   font-size: 11px;
   letter-spacing: 0.5px;
-  color: #ccc;
+  color: var(--g-cc);
 }
 
 .plan-banner-row b {
-  color: #fff;
+  color: var(--g-ff);
 }
 
 #cal-head {
@@ -574,14 +611,14 @@ canvas#chart {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;
-  color: #eee;
+  color: var(--g-ee);
 }
 
 .cal-nav {
   background: none;
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--g-2a);
   border-radius: 4px;
-  color: #bbb;
+  color: var(--g-bb);
   font-size: 15px;
   line-height: 1;
   padding: 7px 13px;
@@ -604,7 +641,7 @@ canvas#chart {
 .cal-wd {
   font-size: 9px;
   letter-spacing: 1px;
-  color: #888;
+  color: var(--g-88);
   text-align: center;
   padding: 4px 0;
 }
@@ -615,10 +652,10 @@ canvas#chart {
   align-items: center;
   gap: 3px;
   min-height: 44px;
-  background: #181818;
-  border: 1px solid #2a2a2a;
+  background: var(--g-18);
+  border: 1px solid var(--g-2a);
   border-radius: 6px;
-  color: #ccc;
+  color: var(--g-cc);
   font-size: 12px;
   font-family: var(--font);
   padding: 8px 0 5px;
@@ -632,14 +669,14 @@ canvas#chart {
 }
 
 .cal-cell.today {
-  border-color: #888;
+  border-color: var(--g-88);
   font-weight: 700;
-  color: #fff;
+  color: var(--g-ff);
 }
 
 .cal-cell.selected {
   border-color: var(--accent);
-  color: #fff;
+  color: var(--g-ff);
 }
 
 .cal-dots {
@@ -668,7 +705,7 @@ canvas#chart {
   align-items: center;
   gap: 6px;
   font-size: 10px;
-  color: #888;
+  color: var(--g-88);
   margin: 8px 0 14px;
 }
 
@@ -676,7 +713,7 @@ canvas#chart {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
-  color: #eee;
+  color: var(--g-ee);
   margin-bottom: 8px;
 }
 
@@ -698,8 +735,8 @@ canvas#chart {
 }
 
 .cal-plan {
-  background: #181818;
-  border: 1px dashed #444;
+  background: var(--g-18);
+  border: 1px dashed var(--g-44);
   border-radius: 6px;
   padding: 10px;
   margin-bottom: 6px;
@@ -708,12 +745,12 @@ canvas#chart {
 .cal-plan-title {
   font-size: 12px;
   font-weight: 700;
-  color: #eee;
+  color: var(--g-ee);
 }
 
 .cal-plan-title span {
   font-weight: 400;
-  color: #888;
+  color: var(--g-88);
 }
 
 .cal-plan-btns {
@@ -762,7 +799,7 @@ canvas#chart {
   justify-content: center;
   gap: 10px;
   padding: 24px;
-  background: #0f0f0f;
+  background: var(--g-0f);
   text-align: center;
 }
 
@@ -773,7 +810,7 @@ canvas#chart {
 #pacer-title {
   font-size: 13px;
   letter-spacing: 1px;
-  color: #999;
+  color: var(--g-99);
 }
 
 #pacer-phase,
@@ -781,21 +818,21 @@ canvas#chart {
   font-size: 22px;
   font-weight: 700;
   letter-spacing: 4px;
-  color: #999;
+  color: var(--g-99);
 }
 
 #pacer-count {
   font-size: 150px;
   font-weight: 700;
   line-height: 1;
-  color: #fff;
+  color: var(--g-ff);
   font-variant-numeric: tabular-nums;
 }
 
 #pacer-reps {
   font-size: 15px;
   letter-spacing: 1px;
-  color: #ccc;
+  color: var(--g-cc);
   margin-bottom: 16px;
 }
 
@@ -814,7 +851,7 @@ canvas#chart {
   margin-top: 14px;
   font-size: 10px;
   letter-spacing: 1px;
-  color: #999;
+  color: var(--g-99);
 }
 
 .pacer-opts label {
@@ -840,7 +877,7 @@ canvas#chart {
   gap: 12px;
   font-size: 10px;
   letter-spacing: 1px;
-  color: #999;
+  color: var(--g-99);
 }
 
 .timer-fields label {
@@ -862,14 +899,14 @@ canvas#chart {
   font-size: 64px;
   font-weight: 700;
   line-height: 1.1;
-  color: #fff;
+  color: var(--g-ff);
   font-variant-numeric: tabular-nums;
 }
 
 .timer-sub {
   font-size: 11px;
   letter-spacing: 1px;
-  color: #999;
+  color: var(--g-99);
   margin-top: 4px;
 }
 
@@ -881,9 +918,9 @@ canvas#chart {
 .timer-btn {
   flex: 1;
   background: none;
-  border: 1px solid #333;
+  border: 1px solid var(--g-33);
   border-radius: 6px;
-  color: #bbb;
+  color: var(--g-bb);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -895,7 +932,7 @@ canvas#chart {
 .timer-btn.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #000;
+  color: var(--on-accent);
 }
 
 .timer-btn:active {
@@ -906,14 +943,14 @@ canvas#chart {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  color: #bbb;
+  color: var(--g-bb);
   padding: 7px 2px;
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid var(--g-22);
   font-variant-numeric: tabular-nums;
 }
 
 .sw-lap span:first-child {
-  color: #888;
+  color: var(--g-88);
   letter-spacing: 1px;
 }
 
@@ -922,7 +959,7 @@ canvas#chart {
   align-items: center;
   gap: 8px;
   font-size: 11px;
-  color: #999;
+  color: var(--g-99);
   margin-top: 22px;
 }
 
@@ -930,10 +967,10 @@ canvas#chart {
 .build-note-input {
   display: block;
   width: 100%;
-  background: #141414;
-  border: 1px solid #2a2a2a;
+  background: var(--g-14);
+  border: 1px solid var(--g-2a);
   border-radius: 4px;
-  color: #ccc;
+  color: var(--g-cc);
   font-size: 12px;
   font-family: var(--font);
   padding: 6px 8px;
@@ -942,7 +979,7 @@ canvas#chart {
 }
 
 .build-note-input:focus {
-  border-color: #555;
+  border-color: var(--g-55);
 }
 
 .recent-name-row {
@@ -958,7 +995,7 @@ canvas#chart {
   text-align: left;
   background: none;
   border: none;
-  color: #aaa;
+  color: var(--g-aa);
   font-size: 11px;
   font-style: italic;
   font-family: var(--font);
@@ -970,7 +1007,7 @@ canvas#chart {
 .recent-note.empty {
   width: auto;
   flex-shrink: 0;
-  color: #777;
+  color: var(--g-77);
   font-size: 9px;
   font-style: normal;
   letter-spacing: 1px;
@@ -987,7 +1024,7 @@ canvas#chart {
 .set-note {
   font-size: 11px;
   font-style: italic;
-  color: #aaa;
+  color: var(--g-aa);
   margin-top: 3px;
 }
 
@@ -1007,8 +1044,8 @@ canvas#chart {
 }
 
 .recent-session {
-  background: #181818;
-  border: 1px solid #2a2a2a;
+  background: var(--g-18);
+  border: 1px solid var(--g-2a);
   border-radius: 6px;
   margin-bottom: 6px;
   padding: 0 10px;
@@ -1017,13 +1054,13 @@ canvas#chart {
 .recent-date {
   font-size: 11px;
   letter-spacing: 1px;
-  color: #ccc;
+  color: var(--g-cc);
   padding: 9px 0;
   cursor: pointer;
 }
 
 .recent-date span {
-  color: #888;
+  color: var(--g-88);
 }
 
 .recent-ex {
@@ -1033,12 +1070,12 @@ canvas#chart {
 .recent-name {
   font-size: 11px;
   font-weight: 700;
-  color: #eee;
+  color: var(--g-ee);
 }
 
 .recent-empty {
   font-size: 11px;
-  color: #999;
+  color: var(--g-99);
   padding: 4px 0;
 }
 
@@ -1049,7 +1086,7 @@ canvas#chart {
 
 .build-label {
   font-size: 10px;
-  color: #999;
+  color: var(--g-99);
   letter-spacing: 2px;
   text-transform: uppercase;
   display: block;
@@ -1058,10 +1095,10 @@ canvas#chart {
 
 .build-input {
   width: 100%;
-  background: #181818;
-  border: 1px solid #2a2a2a;
+  background: var(--g-18);
+  border: 1px solid var(--g-2a);
   border-radius: 6px;
-  color: #ddd;
+  color: var(--g-dd);
   font-size: 13px;
   padding: 9px 11px;
   font-family: var(--font);
@@ -1069,7 +1106,7 @@ canvas#chart {
 }
 
 .build-input:focus {
-  border-color: #666;
+  border-color: var(--g-66);
 }
 
 .build-row {
@@ -1080,10 +1117,10 @@ canvas#chart {
 
 .build-input-sm {
   width: 72px;
-  background: #181818;
-  border: 1px solid #2a2a2a;
+  background: var(--g-18);
+  border: 1px solid var(--g-2a);
   border-radius: 6px;
-  color: #ddd;
+  color: var(--g-dd);
   font-size: 13px;
   padding: 9px 10px;
   font-family: var(--font);
@@ -1097,15 +1134,15 @@ canvas#chart {
 }
 
 .build-input-sm:focus {
-  border-color: #666;
+  border-color: var(--g-66);
 }
 
 .build-add-btn {
   flex-shrink: 0;
   background: none;
-  border: 1px solid #444;
+  border: 1px solid var(--g-44);
   border-radius: 6px;
-  color: #bbb;
+  color: var(--g-bb);
   font-size: 11px;
   padding: 9px 13px;
   font-family: var(--font);
@@ -1115,19 +1152,19 @@ canvas#chart {
 }
 
 .build-add-btn:active {
-  background: #1e1e1e;
+  background: var(--g-1e);
 }
 
 .build-ex-block {
-  background: #181818;
-  border: 1px solid #2a2a2a;
+  background: var(--g-18);
+  border: 1px solid var(--g-2a);
   border-radius: 8px;
   padding: 12px;
   margin-bottom: 8px;
 }
 
 .build-ex-block.active {
-  border-color: #555;
+  border-color: var(--g-55);
 }
 
 .build-ex-header {
@@ -1140,13 +1177,13 @@ canvas#chart {
 .build-ex-name {
   font-size: 13px;
   font-weight: 700;
-  color: #eee;
+  color: var(--g-ee);
 }
 
 .build-ex-remove {
   background: none;
   border: none;
-  color: #777;
+  color: var(--g-77);
   font-size: 14px;
   padding: 0 2px;
   line-height: 1;
@@ -1154,7 +1191,7 @@ canvas#chart {
 }
 
 .build-ex-remove:active {
-  color: #bbb;
+  color: var(--g-bb);
 }
 
 .build-set-chips {
@@ -1164,17 +1201,17 @@ canvas#chart {
 }
 
 .build-set-chip {
-  background: #1a1a1a;
-  border: 1px solid #2a2a2a;
+  background: var(--g-1a);
+  border: 1px solid var(--g-2a);
   border-radius: 3px;
   padding: 3px 7px;
   font-size: 11px;
-  color: #bbb;
+  color: var(--g-bb);
   cursor: pointer;
 }
 
 .build-set-chip:active {
-  border-color: #666;
+  border-color: var(--g-66);
   color: var(--accent);
 }
 
@@ -1185,7 +1222,7 @@ canvas#chart {
 
 .build-set-chip.pending {
   border-style: dashed;
-  color: #888;
+  color: var(--g-88);
 }
 
 .build-ex-tools {
@@ -1197,9 +1234,9 @@ canvas#chart {
 
 .build-link-btn {
   background: none;
-  border: 1px dashed #333;
+  border: 1px dashed var(--g-33);
   border-radius: 4px;
-  color: #888;
+  color: var(--g-88);
   font-size: 9px;
   letter-spacing: 1px;
   padding: 3px 6px;
@@ -1208,14 +1245,14 @@ canvas#chart {
 }
 
 .build-link-btn:active {
-  color: #bbb;
-  border-color: #555;
+  color: var(--g-bb);
+  border-color: var(--g-55);
 }
 
 .build-active-footer {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid #222;
+  border-top: 1px solid var(--g-22);
 }
 
 .build-active-footer .build-set-input-row {
@@ -1228,7 +1265,7 @@ canvas#chart {
   white-space: pre-line;
   font-size: 10px;
   line-height: 1.6;
-  color: #999;
+  color: var(--g-99);
   margin-top: 2px;
 }
 
@@ -1241,7 +1278,7 @@ canvas#chart {
 .build-hint {
   font-size: 10px;
   line-height: 1.7;
-  color: #999;
+  color: var(--g-99);
   margin-top: 6px;
 }
 
@@ -1251,7 +1288,7 @@ canvas#chart {
 
 .build-unit {
   font-size: 11px;
-  color: #999;
+  color: var(--g-99);
   flex-shrink: 0;
 }
 
@@ -1261,16 +1298,16 @@ canvas#chart {
   align-items: center;
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid #222;
+  border-top: 1px solid var(--g-22);
 }
 
 .build-switch-btn {
   display: block;
   width: 100%;
   background: none;
-  border: 1px dashed #333;
+  border: 1px dashed var(--g-33);
   border-radius: 4px;
-  color: #888;
+  color: var(--g-88);
   font-size: 10px;
   letter-spacing: 1px;
   padding: 6px;
@@ -1280,15 +1317,15 @@ canvas#chart {
 }
 
 .build-switch-btn:active {
-  color: #bbb;
-  border-color: #555;
+  color: var(--g-bb);
+  border-color: var(--g-55);
 }
 
 #build-save-btn {
   display: block;
   width: 100%;
   background: var(--accent);
-  color: #000;
+  color: var(--on-accent);
   border: none;
   border-radius: 6px;
   padding: 11px;
@@ -1307,9 +1344,9 @@ canvas#chart {
   display: block;
   width: 100%;
   background: none;
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--g-2a);
   border-radius: 6px;
-  color: #888;
+  color: var(--g-88);
   font-size: 11px;
   padding: 9px;
   letter-spacing: 1px;
@@ -1319,7 +1356,7 @@ canvas#chart {
 }
 
 #build-clear-btn:active {
-  color: #bbb;
+  color: var(--g-bb);
 }
 
 #build-save-msg {
@@ -1338,10 +1375,10 @@ canvas#chart {
 .build-ex-edit {
   flex: 1;
   min-width: 0;
-  background: #121212;
-  border: 1px solid #666;
+  background: var(--g-12);
+  border: 1px solid var(--g-66);
   border-radius: 4px;
-  color: #eee;
+  color: var(--g-ee);
   font-size: 13px;
   font-weight: 700;
   padding: 5px 8px;
@@ -1350,15 +1387,15 @@ canvas#chart {
 }
 
 body.light .build-ex-edit {
-  background: #fff;
-  border-color: #999;
-  color: #1a1a1a;
+  background: var(--g-ff);
+  border-color: var(--g-99);
+  color: var(--g-1a);
 }
 
 /* VOLUME PANEL */
 #vol-hint {
   font-size: 11px;
-  color: #999;
+  color: var(--g-99);
   margin-bottom: 16px;
 }
 
@@ -1380,7 +1417,7 @@ body.light .build-ex-edit {
 
 .vol-name {
   font-size: 12px;
-  color: #ccc;
+  color: var(--g-cc);
 }
 
 .vol-name.low {
@@ -1389,7 +1426,7 @@ body.light .build-ex-edit {
 
 .vol-count {
   font-size: 10px;
-  color: #999;
+  color: var(--g-99);
 }
 
 .vol-count.low {
@@ -1398,7 +1435,7 @@ body.light .build-ex-edit {
 
 .vol-track {
   height: 5px;
-  background: #1a1a1a;
+  background: var(--g-1a);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -1416,14 +1453,14 @@ body.light .build-ex-edit {
 #attention-box {
   margin-top: 20px;
   padding: 12px;
-  background: #181818;
+  background: var(--g-18);
   border-radius: 8px;
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--g-2a);
 }
 
 #attention-label {
   font-size: 10px;
-  color: #888;
+  color: var(--g-88);
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 8px;
@@ -1436,7 +1473,7 @@ body.light .build-ex-edit {
 }
 
 .attention-item span {
-  color: #999;
+  color: var(--g-99);
 }
 
 /* SETTINGS DRAWER */
@@ -1457,8 +1494,8 @@ body.light .build-ex-edit {
   bottom: 0;
   left: 0;
   right: 0;
-  background: #1a1a1a;
-  border-top: 1px solid #333;
+  background: var(--g-1a);
+  border-top: 1px solid var(--g-33);
   border-radius: 16px 16px 0 0;
   z-index: 101;
   padding: 0 16px 44px;
@@ -1477,21 +1514,21 @@ body.light .build-ex-edit {
   justify-content: space-between;
   align-items: center;
   padding: 16px 0 14px;
-  border-bottom: 1px solid #2a2a2a;
+  border-bottom: 1px solid var(--g-2a);
   margin-bottom: 18px;
 }
 
 #settings-title {
   font-size: 11px;
   letter-spacing: 2px;
-  color: #999;
+  color: var(--g-99);
   text-transform: uppercase;
 }
 
 #settings-close {
   background: none;
   border: none;
-  color: #666;
+  color: var(--g-66);
   font-size: 22px;
   line-height: 1;
   padding: 0 2px;
@@ -1504,7 +1541,7 @@ body.light .build-ex-edit {
 
 .settings-label {
   font-size: 10px;
-  color: #777;
+  color: var(--g-77);
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 10px;
@@ -1518,10 +1555,10 @@ body.light .build-ex-edit {
 }
 
 .settings-chip {
-  background: #111;
-  border: 1px solid #333;
+  background: var(--g-11);
+  border: 1px solid var(--g-33);
   border-radius: 6px;
-  color: #888;
+  color: var(--g-88);
   font-size: 11px;
   padding: 7px 14px;
   font-family: var(--font);
@@ -1547,7 +1584,36 @@ body.light .build-ex-edit {
 
 .accent-swatch.active {
   transform: scale(1.2);
-  box-shadow: 0 0 0 2px #0f0f0f, 0 0 0 4px #ddd;
+  box-shadow: 0 0 0 2px var(--g-0f), 0 0 0 4px var(--g-dd);
+}
+
+.tone-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: var(--g-99);
+}
+
+.tone-row span {
+  width: 76px;
+}
+
+.tone-row input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  accent-color: var(--accent);
+}
+
+.tone-row output {
+  width: 24px;
+  text-align: right;
+}
+
+body.light .tone-row {
+  color: var(--g-66);
 }
 
 /* SIZE SCALING — transform scales the whole tab bar + content uniformly (cross-browser, works in Firefox) */
@@ -1567,197 +1633,193 @@ body.size-lg #content {
 
 /* ── LIGHT MODE ─────────────────────────────────────────────────────────────── */
 body.light {
-  background: #f4f4f4;
-  color: #111;
+  background: var(--g-f4);
+  color: var(--g-11);
 }
 
 body.light ::-webkit-scrollbar-thumb {
-  background: #bbb;
+  background: var(--g-bb);
 }
 
 body.light #header {
-  border-color: #d0d0d0;
+  border-color: var(--g-d0);
 }
 
 body.light #title {
-  color: #111;
+  color: var(--g-11);
 }
 
 body.light #subtitle {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light #save-indicator {
-  color: #3a7000;
+  color: var(--accent);
 }
 
 body.light #export-btn,
 body.light #settings-btn {
-  border-color: #d0d0d0;
-  color: #666;
+  border-color: var(--g-d0);
+  color: var(--g-66);
 }
 
 body.light #tabs {
-  border-color: #d0d0d0;
+  border-color: var(--g-d0);
 }
 
 body.light .tab-btn {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .tab-btn.active {
-  color: #3a7000;
-  border-color: #3a7000;
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 body.light .hint {
-  color: #555;
+  color: var(--g-55);
 }
 
 body.light .hint span {
-  color: #3a7000;
+  color: var(--accent);
 }
 
 body.light #log-input {
-  background: #fff;
-  border-color: #d0d0d0;
-  color: #111;
+  background: var(--g-ff);
+  border-color: var(--g-d0);
+  color: var(--g-11);
 }
 
 body.light #add-btn {
-  background: #3a7000;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 body.light #add-msg {
-  color: #3a7000;
-}
-
-body.light #full-log-label {
-  color: #888;
+  color: var(--accent);
 }
 
 body.light #raw-log {
-  background: #fafafa;
-  border-color: #d0d0d0;
-  color: #555;
+  background: var(--g-fa);
+  border-color: var(--g-d0);
+  color: var(--g-55);
 }
 
 body.light .section-label {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .pr-row {
-  background: #fff;
-  border-color: #d0d0d0;
+  background: var(--g-ff);
+  border-color: var(--g-d0);
 }
 
 body.light .pr-row:active {
-  background: #f0f0f0;
+  background: var(--g-f0);
 }
 
 body.light .pr-bar {
-  background: rgba(58, 112, 0, 0.06);
+  background: var(--accent-faint);
 }
 
 body.light .pr-name {
-  color: #111;
+  color: var(--g-11);
 }
 
 body.light .pr-weight {
-  color: #3a7000;
+  color: var(--accent);
 }
 
 body.light .pr-weight-unit {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .pr-meta {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .ex-btn {
-  background: #fff;
-  border-color: #d0d0d0;
-  color: #555;
+  background: var(--g-ff);
+  border-color: var(--g-d0);
+  color: var(--g-55);
 }
 
 body.light .ex-btn.active {
-  background: #3a7000;
-  color: #fff;
-  border-color: #3a7000;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 
 body.light #progress-title {
-  color: #111;
+  color: var(--g-11);
 }
 
 body.light #progress-sub {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light #sets-label {
-  color: #888;
+  color: var(--g-88);
 }
 
 body.light .set-date {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .set-chip {
-  background: #f0f0f0;
-  border-color: #d0d0d0;
-  color: #444;
+  background: var(--g-f0);
+  border-color: var(--g-d0);
+  color: var(--g-44);
 }
 
 body.light #no-data {
-  color: #888;
+  color: var(--g-88);
 }
 
 body.light #vol-hint {
-  color: #888;
+  color: var(--g-88);
 }
 
 body.light .vol-name {
-  color: #222;
+  color: var(--g-22);
 }
 
 body.light .vol-track {
-  background: #ddd;
+  background: var(--g-dd);
 }
 
 body.light .vol-fill {
-  background: linear-gradient(90deg, rgba(58, 112, 0, 0.4), #3a7000);
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent));
 }
 
 body.light #attention-box {
-  background: #fff;
-  border-color: #d0d0d0;
+  background: var(--g-ff);
+  border-color: var(--g-d0);
 }
 
 body.light #attention-label {
-  color: #888;
+  color: var(--g-88);
 }
 
 body.light .attention-item span {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light #log-mode-toggle {
-  border-color: #d0d0d0;
+  border-color: var(--g-d0);
 }
 
 body.light .mode-btn {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .mode-btn.active {
-  background: #3a7000;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 body.light .data-status {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .data-status .warn,
@@ -1766,51 +1828,51 @@ body.light #save-indicator.error {
 }
 
 body.light .snap-row {
-  border-color: #e0e0e0;
-  color: #333;
+  border-color: var(--g-e0);
+  color: var(--g-33);
 }
 
 body.light .snap-sub {
-  color: #777;
+  color: var(--g-77);
 }
 
 body.light .tpl-row {
-  border-color: #e0e0e0;
+  border-color: var(--g-e0);
 }
 
 body.light .tpl-sub,
 body.light .recent-note-text {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .recent-tpl,
 body.light .cal-wd,
 body.light .cal-legend {
-  color: #777;
+  color: var(--g-77);
 }
 
 body.light .plan-banner-row {
-  background: rgba(58, 112, 0, 0.06);
-  border-color: rgba(58, 112, 0, 0.4);
-  color: #333;
+  background: var(--accent-faint);
+  border-color: var(--accent-dim);
+  color: var(--g-33);
 }
 
 body.light .plan-banner-row b,
 body.light #cal-title-month,
 body.light .cal-day-title,
 body.light .cal-plan-title {
-  color: #111;
+  color: var(--g-11);
 }
 
 body.light .cal-nav {
-  border-color: #d0d0d0;
-  color: #555;
+  border-color: var(--g-d0);
+  color: var(--g-55);
 }
 
 body.light .cal-cell {
-  background: #fff;
-  border-color: #d0d0d0;
-  color: #333;
+  background: var(--g-ff);
+  border-color: var(--g-d0);
+  color: var(--g-33);
 }
 
 body.light .cal-cell.blank {
@@ -1819,43 +1881,43 @@ body.light .cal-cell.blank {
 }
 
 body.light .cal-cell.today {
-  border-color: #777;
-  color: #000;
+  border-color: var(--g-77);
+  color: var(--g-00);
 }
 
 body.light .cal-cell.selected {
-  border-color: #3a7000;
-  color: #000;
+  border-color: var(--accent);
+  color: var(--g-00);
 }
 
 body.light .dot.log {
-  background: #3a7000;
+  background: var(--accent);
 }
 
 body.light .dot.plan {
-  border-color: #3a7000;
+  border-color: var(--accent);
 }
 
 body.light .cal-link {
-  color: #3a7000;
+  color: var(--accent);
 }
 
 body.light .cal-plan {
-  background: #fff;
-  border-color: #bbb;
+  background: var(--g-ff);
+  border-color: var(--g-bb);
 }
 
 body.light .cal-plan-title span {
-  color: #777;
+  color: var(--g-77);
 }
 
 body.light #pacer {
-  background: #f3f3f3;
+  background: var(--g-f3);
 }
 
 body.light #pacer-count,
 body.light .timer-count {
-  color: #111;
+  color: var(--g-11);
 }
 
 body.light #pacer-title,
@@ -1865,225 +1927,225 @@ body.light .timer-sub,
 body.light .timer-fields,
 body.light .pacer-opts,
 body.light .timer-sound {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light #pacer-reps {
-  color: #333;
+  color: var(--g-33);
 }
 
 body.light #pacer[data-phase="move"] #pacer-phase,
 body.light .timer-display[data-phase="work"] .timer-phase,
 body.light .build-pacer-btn {
-  color: #3a7000;
+  color: var(--accent);
 }
 
 body.light .timer-btn {
-  border-color: #d0d0d0;
-  color: #555;
+  border-color: var(--g-d0);
+  color: var(--g-55);
 }
 
 body.light .timer-btn.primary {
-  background: #3a7000;
-  border-color: #3a7000;
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 body.light .sw-lap {
-  color: #444;
-  border-color: #e0e0e0;
+  color: var(--g-44);
+  border-color: var(--g-e0);
 }
 
 body.light .sw-lap span:first-child {
-  color: #777;
+  color: var(--g-77);
 }
 
 body.light #toast {
-  background: #3a7000;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
 }
 
 body.light .build-note-input {
-  background: #fff;
-  border-color: #d0d0d0;
-  color: #333;
+  background: var(--g-ff);
+  border-color: var(--g-d0);
+  color: var(--g-33);
 }
 
 body.light .build-note-input:focus {
-  border-color: #999;
+  border-color: var(--g-99);
 }
 
 body.light .recent-note,
 body.light .set-note {
-  color: #555;
+  color: var(--g-55);
 }
 
 body.light .recent-note.empty {
-  color: #888;
+  color: var(--g-88);
 }
 
 body.light .recent-session {
-  background: #fff;
-  border-color: #d0d0d0;
+  background: var(--g-ff);
+  border-color: var(--g-d0);
 }
 
 body.light .recent-date {
-  color: #333;
+  color: var(--g-33);
 }
 
 body.light .recent-date span {
-  color: #777;
+  color: var(--g-77);
 }
 
 body.light .recent-name {
-  color: #111;
+  color: var(--g-11);
 }
 
 body.light .recent-empty {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .build-label {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .build-input {
-  background: #fff;
-  border-color: #d0d0d0;
-  color: #111;
+  background: var(--g-ff);
+  border-color: var(--g-d0);
+  color: var(--g-11);
 }
 
 body.light .build-input:focus {
-  border-color: #999;
+  border-color: var(--g-99);
 }
 
 body.light .build-input-sm {
-  background: #fff;
-  border-color: #d0d0d0;
-  color: #111;
+  background: var(--g-ff);
+  border-color: var(--g-d0);
+  color: var(--g-11);
 }
 
 body.light .build-input-sm:focus {
-  border-color: #999;
+  border-color: var(--g-99);
 }
 
 body.light .build-add-btn {
-  border-color: #d0d0d0;
-  color: #555;
+  border-color: var(--g-d0);
+  color: var(--g-55);
 }
 
 body.light .build-add-btn:active {
-  background: #f0f0f0;
+  background: var(--g-f0);
 }
 
 body.light .build-ex-block {
-  background: #fff;
-  border-color: #d0d0d0;
+  background: var(--g-ff);
+  border-color: var(--g-d0);
 }
 
 body.light .build-ex-block.active {
-  border-color: #999;
+  border-color: var(--g-99);
 }
 
 body.light .build-ex-name {
-  color: #111;
+  color: var(--g-11);
 }
 
 body.light .build-ex-remove {
-  color: #bbb;
+  color: var(--g-bb);
 }
 
 body.light .build-set-chip {
-  background: #f0f0f0;
-  border-color: #d0d0d0;
-  color: #444;
+  background: var(--g-f0);
+  border-color: var(--g-d0);
+  color: var(--g-44);
 }
 
 body.light .build-set-chip.pending {
-  color: #777;
+  color: var(--g-77);
 }
 
 body.light .build-link-btn {
-  border-color: #d0d0d0;
-  color: #777;
+  border-color: var(--g-d0);
+  color: var(--g-77);
 }
 
 body.light .build-active-footer {
-  border-color: #e0e0e0;
+  border-color: var(--g-e0);
 }
 
 body.light .build-round-label,
 body.light .build-hint span {
-  color: #3a7000;
+  color: var(--accent);
 }
 
 body.light .build-last-hint,
 body.light .build-hint {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .build-unit {
-  color: #666;
+  color: var(--g-66);
 }
 
 body.light .build-set-input-row {
-  border-color: #e0e0e0;
+  border-color: var(--g-e0);
 }
 
 body.light .build-switch-btn {
-  border-color: #d0d0d0;
-  color: #888;
+  border-color: var(--g-d0);
+  color: var(--g-88);
 }
 
 body.light #build-clear-btn {
-  border-color: #d0d0d0;
-  color: #888;
+  border-color: var(--g-d0);
+  color: var(--g-88);
 }
 
 body.light #build-save-btn {
-  background: #3a7000;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 body.light #build-save-btn:active {
-  background: #2d5500;
+  background: var(--accent-press);
 }
 
 body.light #build-save-msg {
-  color: #3a7000;
+  color: var(--accent);
 }
 
 body.light #settings-drawer {
-  background: #f8f8f8;
-  border-color: #d0d0d0;
+  background: var(--g-f8);
+  border-color: var(--g-d0);
 }
 
 body.light #settings-header {
-  border-color: #d0d0d0;
+  border-color: var(--g-d0);
 }
 
 body.light #settings-title {
-  color: #888;
+  color: var(--g-88);
 }
 
 body.light #settings-close {
-  color: #aaa;
+  color: var(--g-aa);
 }
 
 body.light .settings-label {
-  color: #888;
+  color: var(--g-88);
 }
 
 body.light .settings-chip {
-  background: #fff;
-  border-color: #d0d0d0;
-  color: #666;
+  background: var(--g-ff);
+  border-color: var(--g-d0);
+  color: var(--g-66);
 }
 
 body.light .settings-chip.active {
-  border-color: #3a7000;
-  color: #3a7000;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 body.light #settings-overlay {
@@ -2091,7 +2153,7 @@ body.light #settings-overlay {
 }
 
 body.light .accent-swatch.active {
-  box-shadow: 0 0 0 2px #f4f4f4, 0 0 0 4px #333;
+  box-shadow: 0 0 0 2px var(--g-f4), 0 0 0 4px var(--g-33);
 }
 
 #build-date {
@@ -2132,23 +2194,41 @@ body.light #build-date {
     <div id="log-mode-toggle">
       <button type="button" class="mode-btn active" id="mode-build-btn" onclick="setLogMode('build')">BUILD</button>
       <button type="button" class="mode-btn" id="mode-paste-btn" onclick="setLogMode('paste')">IMPORT</button>
+      <button type="button" class="mode-btn" id="mode-raw-btn" onclick="setLogMode('raw')">EDIT LOG</button>
       <button type="button" class="mode-btn" id="mode-cal-btn" onclick="setLogMode('cal')">CALENDAR</button>
     </div>
 
     <!-- IMPORT mode (ids and code still call it "paste") -->
     <div id="paste-mode" style="display:none">
-      <p class="hint">Paste your session. Your existing format works as-is.<br>
-        <span>## Jun 27 2026</span> → date &nbsp;·&nbsp; <span>Exercise Name</span> → exercise &nbsp;·&nbsp; <span>- 70# 10</span> → set<br>
-        Back to back: <span>Dips + Pullups</span> then <span>- 45# 10 + 45# 8</span> per round &nbsp;·&nbsp; <span>x3</span> repeats a line &nbsp;·&nbsp; <span>bw 12</span> → bodyweight &nbsp;·&nbsp; <span>&gt; text</span> → note &nbsp;·&nbsp; <span>@10-10</span> on a set → tempo (seconds down-up)
-      </p>
-      <textarea id="log-input" placeholder="## 25&#10;Dips&#10;- 50# 10&#10;- 55# 8&#10;Lat Pulldown&#10;- 140# 10&#10;- 150# 10"></textarea>
+      <p class="hint">Add workouts you already have written down. Paste or type one or more below. They are added to your log, and nothing already in it changes.</p>
+      <textarea id="log-input" aria-label="Workouts to import" placeholder="## Jun 27 2026&#10;Dips&#10;- 50# 10&#10;- 55# 8&#10;Lat Pulldown&#10;- 140# 10"></textarea>
       <div style="display:flex;align-items:center;margin-top:10px">
-        <button type="button" id="add-btn" onclick="addSession()">ADD SESSION</button>
-        <span id="add-msg">✓ Session saved</span>
+        <button type="button" id="add-btn" onclick="addSession()">ADD TO LOG</button>
+        <span id="add-msg">✓ Added to log</span>
       </div>
-      <div id="full-log-label">Full log — edit directly if needed</div>
-      <textarea id="raw-log" onfocus="takeSnapshot('before editing the log')" oninput="onRawEdit()" onblur="onRawBlur()"></textarea>
     </div>
+
+    <!-- EDIT LOG mode -->
+    <div id="raw-mode" style="display:none">
+      <p class="hint">Your whole log as text, for fixing mistakes. Changes save as you type. A safety copy is made when you start; to go back to it, open Settings, Safety copies.</p>
+      <textarea id="raw-log" aria-label="Full log" onfocus="takeSnapshot('before editing the log')" oninput="onRawEdit()" onblur="onRawBlur()"></textarea>
+    </div>
+
+    <!-- Shown under both IMPORT and EDIT LOG -->
+    <details id="format-help" style="display:none">
+      <summary>HOW TO WRITE A WORKOUT</summary>
+      <dl>
+          <dt>## Jun 27 2026</dt><dd>The date. Starts a new workout.</dd>
+          <dt>Dips</dt><dd>Exercise name, on its own line</dd>
+          <dt>- 70# 10</dt><dd>A set: 70 lbs for 10 reps</dd>
+          <dt>- bw 12</dt><dd>A bodyweight set of 12 reps</dd>
+          <dt>- 70# 10 x3</dt><dd>The same set 3 times</dd>
+          <dt>&gt; felt strong</dt><dd>A note on the exercise above, or on the workout if it comes right after the date</dd>
+          <dt>- 45# 6 @3-1</dt><dd>A set with a tempo: 3 seconds down, 1 up</dd>
+          <dt>Dips + Pullups</dt><dd>Two exercises done back to back</dd>
+          <dt>- 45# 10 + bw 8</dt><dd>One round of them, in the same order</dd>
+      </dl>
+    </details>
 
     <!-- BUILD mode -->
     <div id="build-mode">
@@ -2305,6 +2385,15 @@ body.light #build-date {
       <button type="button" class="accent-swatch" id="swatch-green" style="background:#6dff8c" onclick="setAccent('green','#6dff8c','#50e070')" title="Green"></button>
       <button type="button" class="accent-swatch" id="swatch-red" style="background:#ff5c6e" onclick="setAccent('red','#ff5c6e','#e84455')" title="Red"></button>
       <button type="button" class="accent-swatch" id="swatch-purple" style="background:#c47aff" onclick="setAccent('purple','#c47aff','#aa60e8')" title="Purple"></button>
+      <button type="button" class="accent-swatch" id="swatch-mono" style="background:#ffffff" onclick="setAccent('mono','#ffffff','#dddddd')" title="Black (white in the dark theme)"></button>
+    </div>
+  </div>
+  <div class="settings-section">
+    <div class="settings-label" id="tone-label">BRIGHTNESS AND CONTRAST</div>
+    <label class="tone-row"><span>Brightness</span><input type="range" id="tone-brightness" min="-5" max="5" step="1" oninput="setTone('brightness', this.value)" onchange="saveSettings()" /><output id="tone-brightness-val"></output></label>
+    <label class="tone-row"><span>Contrast</span><input type="range" id="tone-contrast" min="-5" max="5" step="1" oninput="setTone('contrast', this.value)" onchange="saveSettings()" /><output id="tone-contrast-val"></output></label>
+    <div class="settings-chips">
+      <button type="button" class="settings-chip" onclick="resetTone()">RESET</button>
     </div>
   </div>
   <div class="settings-section">
@@ -2872,7 +2961,9 @@ function computeProgress(sessions, ex) {
 }
 
 // ── SETTINGS ─────────────────────────────────────────────────────────────────
-let settings = { theme: 'dark', accent: 'yellow', accentColor: '#E8FF47', accentPress: '#d4eb3f', font: 'mono', size: 'md', unit: 'lbs', pacerLead: 3, pacerTone: 'beep' };
+let settings = { theme: 'dark', accent: 'yellow', accentColor: '#E8FF47', accentPress: '#d4eb3f', font: 'mono', size: 'md', unit: 'lbs', pacerLead: 3, pacerTone: 'beep',
+  // -5 to 5, kept separately for each theme; 0 is the standard look
+  tone: { dark: { brightness: 0, contrast: 0 }, light: { brightness: 0, contrast: 0 } } };
 
 // Rep pacer choices: seconds to get into position before the first rep, and the
 // sound played at each change of direction (see TONE_NOTES)
@@ -2886,16 +2977,80 @@ function hexToRgba(hex, a) {
   return `rgba(${r},${g},${b},${a})`;
 }
 
+// ── COLOURS ──────────────────────────────────────────────────────────────────
+const ACCENTS = { yellow: '#E8FF47', blue: '#47c8ff', orange: '#ff8c47', green: '#6dff8c', red: '#ff5c6e', purple: '#c47aff', mono: '#ffffff' };
+const GREYS = [0x00, 0x0f, 0x11, 0x12, 0x14, 0x18, 0x1a, 0x1e, 0x22, 0x26, 0x2a, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xd0, 0xdd, 0xe0, 0xe8, 0xee, 0xf0, 0xf3, 0xf4, 0xf8, 0xfa, 0xff];   // the --g-xx variables in the stylesheet
+const PAGE_GREY = { dark: 0x0f, light: 0xf4 };
+
+// A grey (0-255) after the theme's brightness and contrast settings. Contrast moves
+// it away from the page background, by more the further away it already is, so text
+// and borders stand out while their order is kept and nothing clips.
+function toneGrey(v, theme) {
+  const { brightness, contrast } = settings.tone[theme];
+  const page = PAGE_GREY[theme];
+  const end = theme === 'light' ? 0 : 255;
+  const away = Math.max(0, (v - page) / (end - page));
+  if (contrast > 0) v += (end - v) * away * contrast / 5;
+  else v += (v - page) * contrast * 0.06;
+  if (theme === 'light') v += brightness * (brightness > 0 ? 2.2 : 6) * Math.pow(v / 255, 3);   // the page, not the text
+  else if (brightness > 0) v = 255 * (1 - Math.pow(1 - v / 255, 1 + brightness * 0.12));
+  else v *= 1 + brightness * 0.08;
+  return Math.max(0, Math.min(255, Math.round(v)));
+}
+
+function greyHex(v, theme) { return '#' + toneGrey(v, theme).toString(16).padStart(2, '0').repeat(3); }
+
+function hexToRgb(hex) { return [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); }
+function rgbToHex(rgb) { return '#' + rgb.map(c => Math.round(c).toString(16).padStart(2, '0')).join(''); }
+
+// WCAG contrast ratio between two colours, 1 to 21
+function contrastRatio(a, b) {
+  const lum = hex => {
+    const [r, g, bl] = hexToRgb(hex).map(c => (c /= 255) <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const x = lum(a), y = lum(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+// The highlight colour as shown in a theme. The choices are bright, made for the dark
+// theme; on a light page the same hue is deepened until it is readable as text.
+// In the dark theme, extra contrast makes it more vivid. The colourless choice (mono)
+// is white in the dark theme and black in the light one.
+function themeAccent(hex, theme) {
+  const { brightness, contrast } = settings.tone[theme];
+  const page = greyHex(PAGE_GREY[theme], theme);
+  const rgb = hexToRgb(hex);
+  const low = Math.min(...rgb), high = Math.max(...rgb);
+  if (theme === 'light') {
+    if (low === high) return '#000000';
+    const target = 4.5 + Math.max(0, contrast) * 0.5;
+    const pure = rgb.map(c => (c - low) / (high - low) * high);
+    for (let k = 1; k > 0; k -= 0.01) {
+      const out = rgbToHex(pure.map(c => c * k));
+      if (contrastRatio(out, page) >= target) return out;
+    }
+    return '#000000';
+  }
+  let out = hex;
+  for (let f = 0.02; f <= Math.max(0, contrast) * 0.14; f += 0.02) {
+    const next = rgbToHex(rgb.map(c => low === high ? c : c - (high - c) / (high - low) * low * f));
+    if (contrastRatio(next, page) < 6) break;
+    out = next;
+  }
+  return brightness < 0 ? rgbToHex(hexToRgb(out).map(c => c * (1 + brightness * 0.08))) : out;
+}
+
 function loadSettings() {
   try {
     // migrate old theme key
     const oldTheme = Store.get('ironlog_theme');
-    if (oldTheme) settings.theme = oldTheme;
+    if (oldTheme === 'light' || oldTheme === 'dark') settings.theme = oldTheme;
     const s = Store.get(SETTINGS_KEY);
     if (s) {
       const parsed = JSON.parse(s);
       const VALID_THEMES = ['dark', 'light'];
-      const VALID_ACCENTS = ['yellow', 'blue', 'orange', 'green', 'red', 'purple'];
+      const VALID_ACCENTS = Object.keys(ACCENTS);
       const VALID_FONTS = ['mono', 'sans', 'rounded', 'serif'];
       const VALID_SIZES = ['sm', 'md', 'lg'];
       const VALID_UNITS = ['lbs', 'kg'];
@@ -2906,6 +3061,10 @@ function loadSettings() {
       if (VALID_FONTS.includes(parsed.font)) settings.font = parsed.font;
       if (VALID_SIZES.includes(parsed.size)) settings.size = parsed.size;
       if (VALID_UNITS.includes(parsed.unit)) settings.unit = parsed.unit;
+      for (const theme of VALID_THEMES) for (const k of ['brightness', 'contrast']) {
+        const v = parsed.tone && parsed.tone[theme] && parsed.tone[theme][k];
+        if (Number.isInteger(v) && v >= -5 && v <= 5) settings.tone[theme][k] = v;
+      }
       if (PACER_LEADS.includes(parsed.pacerLead)) settings.pacerLead = parsed.pacerLead;
       if (Object.prototype.hasOwnProperty.call(PACER_TONES, parsed.pacerTone)) settings.pacerTone = parsed.pacerTone;
     }
@@ -2921,19 +3080,16 @@ function applySettings() {
   const root = document.documentElement;
   // theme
   b.classList.toggle('light', settings.theme === 'light');
-  if (window.IRONLOG_SHELL) IRONLOG_SHELL.theme(settings.theme === 'light');
-  // accent (dark mode only — light mode uses hardcoded green via CSS)
-  if (settings.theme !== 'light') {
-    root.style.setProperty('--accent', settings.accentColor);
-    root.style.setProperty('--accent-press', settings.accentPress);
-    root.style.setProperty('--accent-dim', hexToRgba(settings.accentColor, 0.4));
-    root.style.setProperty('--accent-faint', hexToRgba(settings.accentColor, 0.06));
-  } else {
-    root.style.removeProperty('--accent');
-    root.style.removeProperty('--accent-press');
-    root.style.removeProperty('--accent-dim');
-    root.style.removeProperty('--accent-faint');
-  }
+  // greys, then the accent (see COLOURS)
+  const theme = settings.theme === 'light' ? 'light' : 'dark';
+  GREYS.forEach(v => root.style.setProperty('--g-' + v.toString(16).padStart(2, '0'), greyHex(v, theme)));
+  if (window.IRONLOG_SHELL) IRONLOG_SHELL.theme(theme === 'light', greyHex(PAGE_GREY[theme], theme));
+  const accent = themeAccent(settings.accentColor, theme);
+  root.style.setProperty('--accent', accent);
+  root.style.setProperty('--accent-press', theme !== 'light' ? settings.accentPress : accent === '#000000' ? '#333333' : rgbToHex(hexToRgb(accent).map(c => c * 0.8)));
+  root.style.setProperty('--accent-dim', hexToRgba(accent, 0.4));
+  root.style.setProperty('--accent-faint', hexToRgba(accent, 0.06));
+  root.style.setProperty('--on-accent', theme === 'light' ? '#fff' : '#000');
   // font
   const FONTS = {
     mono: "'Courier New',monospace",
@@ -2958,9 +3114,18 @@ function syncSettingsUI() {
   };
   chip('chip-dark', settings.theme === 'dark');
   chip('chip-light', settings.theme === 'light');
-  ['yellow', 'blue', 'orange', 'green', 'red', 'purple'].forEach(a => {
+  // Swatches show each colour as it will look in the current theme
+  const theme = settings.theme === 'light' ? 'light' : 'dark';
+  Object.keys(ACCENTS).forEach(a => {
     const el = document.getElementById('swatch-' + a);
-    if (el) el.classList.toggle('active', settings.accent === a);
+    el.classList.toggle('active', settings.accent === a);
+    el.style.background = themeAccent(ACCENTS[a], theme);
+  });
+  document.getElementById('tone-label').textContent = 'BRIGHTNESS AND CONTRAST (' + theme.toUpperCase() + ' THEME)';
+  ['brightness', 'contrast'].forEach(k => {
+    const v = settings.tone[theme][k];
+    document.getElementById('tone-' + k).value = v;
+    document.getElementById('tone-' + k + '-val').textContent = v > 0 ? '+' + v : v;
   });
   chip('chip-font-mono', settings.font === 'mono');
   chip('chip-font-sans', settings.font === 'sans');
@@ -2997,6 +3162,9 @@ function handleBack() {
 
 function setTheme(t) { settings.theme = t; saveSettings(); applySettings(); }
 function setAccent(name, color, press) { settings.accent = name; settings.accentColor = color; settings.accentPress = press; saveSettings(); applySettings(); }
+// Sliders change the look as they move and are saved when let go
+function setTone(k, v) { settings.tone[settings.theme][k] = Number(v); applySettings(); }
+function resetTone() { settings.tone[settings.theme] = { brightness: 0, contrast: 0 }; saveSettings(); applySettings(); }
 function setFont(f) { settings.font = f; saveSettings(); applySettings(); }
 function setSize(s) { settings.size = s; saveSettings(); applySettings(); }
 function setUnit(u) {
@@ -3173,7 +3341,7 @@ function exportLog() {
 
 // ── BUILDER ──────────────────────────────────────────────────────────────────
 function setLogMode(mode) {
-  for (const m of ['build', 'paste', 'cal']) {
+  for (const m of ['build', 'paste', 'raw', 'cal']) {
     document.getElementById(`${m}-mode`).style.display = m === mode ? 'block' : 'none';
     document.getElementById(`mode-${m}-btn`).classList.toggle('active', m === mode);
   }
@@ -3184,6 +3352,9 @@ function setLogMode(mode) {
     renderPlanBanner();
   }
   if (mode === 'cal') renderCalendar();
+  const help = document.getElementById('format-help');
+  help.style.display = mode === 'paste' || mode === 'raw' ? 'block' : 'none';
+  help.open = mode === 'paste';
 }
 
 function refreshBuilderSuggestions() {
@@ -5228,14 +5399,14 @@ function drawChart(data) {
   const ctx = canvas.getContext('2d');
   ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
 
-  const light = document.body.classList.contains('light');
-  const ac = settings.accentColor;
-  const cGrid = light ? '#e0e0e0' : '#1e1e1e';
-  const cLabel = light ? '#777' : '#777';
-  const cLine = light ? '#3a7000' : ac;
-  const cDot = light ? '#3a7000' : ac;
-  const cLineDim = light ? 'rgba(58,112,0,0.33)' : hexToRgba(ac, 0.33);
-  const cDotDim = light ? 'rgba(58,112,0,0.6)' : hexToRgba(ac, 0.6);
+  const theme = settings.theme === 'light' ? 'light' : 'dark';
+  const ac = themeAccent(settings.accentColor, theme);
+  const cGrid = greyHex(theme === 'light' ? 0xe0 : 0x1e, theme);
+  const cLabel = greyHex(0x77, theme);
+  const cLine = ac;
+  const cDot = ac;
+  const cLineDim = hexToRgba(ac, 0.33);
+  const cDotDim = hexToRgba(ac, 0.6);
 
   const PAD = { top: 10, right: 16, bottom: 30, left: 40 };
   const cw = W - PAD.left - PAD.right;

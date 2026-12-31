@@ -37,7 +37,7 @@
     const saved = [], themes = [];
     window.IRONLOG_SHELL = {
       saveFile: (name, text, type) => { saved.push({ name, text, type }); return answer(); },
-      theme: light => themes.push(light),
+      theme: (light, background) => themes.push([light, background]),
     };
     Store.remove('ironlog_last_backup');
 
@@ -63,7 +63,7 @@
     // ═══ Theme ═══
     setTheme('light');
     setTheme('dark');
-    eq('the system bars follow the theme', themes, [true, false]);
+    eq('the system bars follow the theme', themes, [[true, '#f4f4f4'], [false, '#0f0f0f']]);
     delete window.IRONLOG_SHELL;
   } catch (e) { fails++; out.push('EXCEPTION ' + e.stack); }
   if (window.__errs && __errs.length) { fails++; out.push('PAGE ERRORS ' + __errs.join(' | ')); }

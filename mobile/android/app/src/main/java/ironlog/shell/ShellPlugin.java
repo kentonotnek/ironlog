@@ -137,9 +137,10 @@ public class ShellPlugin extends Plugin {
     @PluginMethod
     public void theme(PluginCall call) {
         boolean light = call.getBoolean("light", false);
+        int background = android.graphics.Color.parseColor(call.getString("background", light ? "#f4f4f4" : "#0f0f0f"));
         getActivity().runOnUiThread(() -> {
             Window w = getActivity().getWindow();
-            w.getDecorView().setBackgroundColor(light ? 0xFFF4F4F4 : 0xFF0F0F0F);
+            w.getDecorView().setBackgroundColor(background);
             WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(w, w.getDecorView());
             bars.setAppearanceLightStatusBars(light);
             bars.setAppearanceLightNavigationBars(light);
