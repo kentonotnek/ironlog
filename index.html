@@ -2350,6 +2350,7 @@ body.light #build-date {
       <button type="button" class="accent-swatch" id="swatch-green" style="background:#6dff8c" onclick="setAccent('green','#6dff8c','#50e070')" title="Green"></button>
       <button type="button" class="accent-swatch" id="swatch-red" style="background:#ff5c6e" onclick="setAccent('red','#ff5c6e','#e84455')" title="Red"></button>
       <button type="button" class="accent-swatch" id="swatch-purple" style="background:#c47aff" onclick="setAccent('purple','#c47aff','#aa60e8')" title="Purple"></button>
+      <button type="button" class="accent-swatch" id="swatch-mono" style="background:#ffffff" onclick="setAccent('mono','#ffffff','#dddddd')" title="Black (white in the dark theme)"></button>
     </div>
   </div>
   <div class="settings-section">
@@ -2942,7 +2943,7 @@ function hexToRgba(hex, a) {
 }
 
 // ── COLOURS ──────────────────────────────────────────────────────────────────
-const ACCENTS = { yellow: '#E8FF47', blue: '#47c8ff', orange: '#ff8c47', green: '#6dff8c', red: '#ff5c6e', purple: '#c47aff' };
+const ACCENTS = { yellow: '#E8FF47', blue: '#47c8ff', orange: '#ff8c47', green: '#6dff8c', red: '#ff5c6e', purple: '#c47aff', mono: '#ffffff' };
 const GREYS = [0x00, 0x0f, 0x11, 0x12, 0x14, 0x18, 0x1a, 0x1e, 0x22, 0x26, 0x2a, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xd0, 0xdd, 0xe0, 0xe8, 0xee, 0xf0, 0xf3, 0xf4, 0xf8, 0xfa, 0xff];   // the --g-xx variables in the stylesheet
 const PAGE_GREY = { dark: 0x0f, light: 0xf4 };
 
@@ -2979,15 +2980,17 @@ function contrastRatio(a, b) {
 
 // The highlight colour as shown in a theme. The choices are bright, made for the dark
 // theme; on a light page the same hue is deepened until it is readable as text.
-// In the dark theme, extra contrast makes it more vivid.
+// In the dark theme, extra contrast makes it more vivid. The colourless choice (mono)
+// is white in the dark theme and black in the light one.
 function themeAccent(hex, theme) {
   const { brightness, contrast } = settings.tone[theme];
   const page = greyHex(PAGE_GREY[theme], theme);
   const rgb = hexToRgb(hex);
   const low = Math.min(...rgb), high = Math.max(...rgb);
   if (theme === 'light') {
+    if (low === high) return '#000000';
     const target = 4.5 + Math.max(0, contrast) * 0.5;
-    const pure = low === high ? rgb : rgb.map(c => (c - low) / (high - low) * high);
+    const pure = rgb.map(c => (c - low) / (high - low) * high);
     for (let k = 1; k > 0; k -= 0.01) {
       const out = rgbToHex(pure.map(c => c * k));
       if (contrastRatio(out, page) >= target) return out;
@@ -3048,7 +3051,7 @@ function applySettings() {
   if (window.IRONLOG_SHELL) IRONLOG_SHELL.theme(theme === 'light', greyHex(PAGE_GREY[theme], theme));
   const accent = themeAccent(settings.accentColor, theme);
   root.style.setProperty('--accent', accent);
-  root.style.setProperty('--accent-press', theme === 'light' ? rgbToHex(hexToRgb(accent).map(c => c * 0.8)) : settings.accentPress);
+  root.style.setProperty('--accent-press', theme !== 'light' ? settings.accentPress : accent === '#000000' ? '#333333' : rgbToHex(hexToRgb(accent).map(c => c * 0.8)));
   root.style.setProperty('--accent-dim', hexToRgba(accent, 0.4));
   root.style.setProperty('--accent-faint', hexToRgba(accent, 0.06));
   root.style.setProperty('--on-accent', theme === 'light' ? '#fff' : '#000');

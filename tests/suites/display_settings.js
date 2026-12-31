@@ -29,13 +29,21 @@
     $('swatch-blue').click();
     eq('dark theme shows the colour itself', cssVar('--accent'), '#47c8ff');
     setTheme('light');
-    const shown = Object.keys(ACCENTS).map(a => { $('swatch-' + a).click(); return cssVar('--accent'); });
+    const shown = Object.keys(ACCENTS).filter(a => a !== 'mono').map(a => { $('swatch-' + a).click(); return cssVar('--accent'); });
     eq('light theme: each choice looks different', new Set(shown).size, 6);
     eq('light theme: same hue as chosen', shown.map((h, i) => Math.abs(hue(h) - hue(Object.values(ACCENTS)[i])) < 3), Array(6).fill(true));
     eq('light theme: readable on the page', shown.map(h => contrastRatio(h, '#f4f4f4') >= 4.5), Array(6).fill(true));
     const probe = $('build-save-btn');
     probe.style.transition = 'none';
     eq('light theme: buttons use it', rgbToHex(getComputedStyle(probe).backgroundColor.match(/\d+/g).map(Number)), shown[5]);
+
+    $('swatch-mono').click();
+    eq('light theme: black', [cssVar('--accent'), cssVar('--on-accent'), $('swatch-mono').classList.contains('active')], ['#000000', '#fff', true]);
+    setTheme('dark');
+    eq('the same choice is white in the dark theme', [cssVar('--accent'), cssVar('--on-accent')], ['#ffffff', '#000']);
+    settings.accent = 'yellow';
+    loadSettings();
+    eq('the choice is remembered', settings.accent, 'mono');
 
     // ═══ Brightness and contrast ═══
     for (const t of ['dark', 'light']) {
