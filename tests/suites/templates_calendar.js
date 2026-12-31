@@ -104,8 +104,8 @@
 
     // ═══ Calendar ═══
     const btns = [...document.querySelectorAll('#log-mode-toggle .mode-btn')];
-    btns[2].click();
-    eq('calendar mode shown', [$('cal-mode').style.display, $('build-mode').style.display, $('paste-mode').style.display, btns.map(b => b.classList.contains('active'))], ['block', 'none', 'none', [false, false, true]]);
+    btns[3].click();
+    eq('calendar mode shown', [$('cal-mode').style.display, $('build-mode').style.display, $('paste-mode').style.display, btns.map(b => b.classList.contains('active'))], ['block', 'none', 'none', [false, false, false, true]]);
     const cells = () => [...document.querySelectorAll('#cal-grid .cal-cell')];
     const day = iso => cells().find(c => c.dataset.date === iso);
     eq('month shown', $('cal-title-month').textContent, 'November 2026');
@@ -172,7 +172,7 @@
     builderClear();
 
     // START from the calendar on another day sets the date
-    btns[2].click();
+    btns[3].click();
     day('2026-11-20').click();
     $('cal-detail').querySelector('.cal-start').click();
     eq('start a titled plan: builder opens on that date', [$('build-mode').style.display, $('build-date').value, B().length, toast()], ['block', '2026-11-20', 0, 'Started “Long run”']);
@@ -183,7 +183,7 @@
     addEx('Dips'); $('build-weight').value = '45'; $('build-reps').value = '10'; builderAddSet();
     builderSave();
     eq('banner gone once today is logged', $('plan-banner').style.display, 'none');
-    btns[2].click();
+    btns[3].click();
     day('2026-11-16').click();
     eq('calendar: today now a dot, plan marked done', [!!day('2026-11-16').querySelector('.dot.log'), !!day('2026-11-16').querySelector('.dot.plan'), txt($('cal-detail').querySelector('.cal-plan-title'))], [true, false, '✓ push DAY · done']);
     eq('done plans are left out of the calendar file', (buildIcs().match(/BEGIN:VEVENT/g) || []).length, 4);

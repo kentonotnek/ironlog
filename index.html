@@ -220,17 +220,9 @@ textarea {
   opacity: 1;
 }
 
-#full-log-label {
-  font-size: 10px;
-  color: var(--g-88);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin: 24px 0 8px;
-}
-
 #raw-log {
   width: 100%;
-  min-height: 240px;
+  min-height: 55vh;
   background: var(--g-11);
   border: 1px solid var(--g-2a);
   border-radius: 8px;
@@ -240,6 +232,34 @@ textarea {
   resize: vertical;
   outline: none;
   display: block;
+}
+
+#format-help {
+  margin-top: 18px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--g-aa);
+}
+
+#format-help summary {
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+#format-help dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 14px;
+  margin-top: 10px;
+}
+
+#format-help dt {
+  color: var(--accent);
+}
+
+body.light #format-help {
+  color: var(--g-55);
 }
 
 /* PRs PANEL */
@@ -413,9 +433,10 @@ canvas#chart {
 .mode-btn {
   background: none;
   border: none;
-  padding: 7px 18px;
+  padding: 7px 7px;   /* four buttons fit a phone, also at the large text size */
   font-size: 11px;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
   color: var(--g-99);
   font-family: var(--font);
   cursor: pointer;
@@ -1678,10 +1699,6 @@ body.light #add-msg {
   color: var(--accent);
 }
 
-body.light #full-log-label {
-  color: var(--g-88);
-}
-
 body.light #raw-log {
   background: var(--g-fa);
   border-color: var(--g-d0);
@@ -2177,23 +2194,41 @@ body.light #build-date {
     <div id="log-mode-toggle">
       <button type="button" class="mode-btn active" id="mode-build-btn" onclick="setLogMode('build')">BUILD</button>
       <button type="button" class="mode-btn" id="mode-paste-btn" onclick="setLogMode('paste')">IMPORT</button>
+      <button type="button" class="mode-btn" id="mode-raw-btn" onclick="setLogMode('raw')">EDIT LOG</button>
       <button type="button" class="mode-btn" id="mode-cal-btn" onclick="setLogMode('cal')">CALENDAR</button>
     </div>
 
     <!-- IMPORT mode (ids and code still call it "paste") -->
     <div id="paste-mode" style="display:none">
-      <p class="hint">Paste your session. Your existing format works as-is.<br>
-        <span>## Jun 27 2026</span> → date &nbsp;·&nbsp; <span>Exercise Name</span> → exercise &nbsp;·&nbsp; <span>- 70# 10</span> → set<br>
-        Back to back: <span>Dips + Pullups</span> then <span>- 45# 10 + 45# 8</span> per round &nbsp;·&nbsp; <span>x3</span> repeats a line &nbsp;·&nbsp; <span>bw 12</span> → bodyweight &nbsp;·&nbsp; <span>&gt; text</span> → note &nbsp;·&nbsp; <span>@10-10</span> on a set → tempo (seconds down-up)
-      </p>
-      <textarea id="log-input" placeholder="## 25&#10;Dips&#10;- 50# 10&#10;- 55# 8&#10;Lat Pulldown&#10;- 140# 10&#10;- 150# 10"></textarea>
+      <p class="hint">Add workouts you already have written down. Paste or type one or more below. They are added to your log, and nothing already in it changes.</p>
+      <textarea id="log-input" aria-label="Workouts to import" placeholder="## Jun 27 2026&#10;Dips&#10;- 50# 10&#10;- 55# 8&#10;Lat Pulldown&#10;- 140# 10"></textarea>
       <div style="display:flex;align-items:center;margin-top:10px">
-        <button type="button" id="add-btn" onclick="addSession()">ADD SESSION</button>
-        <span id="add-msg">✓ Session saved</span>
+        <button type="button" id="add-btn" onclick="addSession()">ADD TO LOG</button>
+        <span id="add-msg">✓ Added to log</span>
       </div>
-      <div id="full-log-label">Full log — edit directly if needed</div>
-      <textarea id="raw-log" onfocus="takeSnapshot('before editing the log')" oninput="onRawEdit()" onblur="onRawBlur()"></textarea>
     </div>
+
+    <!-- EDIT LOG mode -->
+    <div id="raw-mode" style="display:none">
+      <p class="hint">Your whole log as text, for fixing mistakes. Changes save as you type. A safety copy is made when you start; to go back to it, open Settings, Safety copies.</p>
+      <textarea id="raw-log" aria-label="Full log" onfocus="takeSnapshot('before editing the log')" oninput="onRawEdit()" onblur="onRawBlur()"></textarea>
+    </div>
+
+    <!-- Shown under both IMPORT and EDIT LOG -->
+    <details id="format-help" style="display:none">
+      <summary>HOW TO WRITE A WORKOUT</summary>
+      <dl>
+          <dt>## Jun 27 2026</dt><dd>The date. Starts a new workout.</dd>
+          <dt>Dips</dt><dd>Exercise name, on its own line</dd>
+          <dt>- 70# 10</dt><dd>A set: 70 lbs for 10 reps</dd>
+          <dt>- bw 12</dt><dd>A bodyweight set of 12 reps</dd>
+          <dt>- 70# 10 x3</dt><dd>The same set 3 times</dd>
+          <dt>&gt; felt strong</dt><dd>A note on the exercise above, or on the workout if it comes right after the date</dd>
+          <dt>- 45# 6 @3-1</dt><dd>A set with a tempo: 3 seconds down, 1 up</dd>
+          <dt>Dips + Pullups</dt><dd>Two exercises done back to back</dd>
+          <dt>- 45# 10 + bw 8</dt><dd>One round of them, in the same order</dd>
+      </dl>
+    </details>
 
     <!-- BUILD mode -->
     <div id="build-mode">
@@ -3306,7 +3341,7 @@ function exportLog() {
 
 // ── BUILDER ──────────────────────────────────────────────────────────────────
 function setLogMode(mode) {
-  for (const m of ['build', 'paste', 'cal']) {
+  for (const m of ['build', 'paste', 'raw', 'cal']) {
     document.getElementById(`${m}-mode`).style.display = m === mode ? 'block' : 'none';
     document.getElementById(`mode-${m}-btn`).classList.toggle('active', m === mode);
   }
@@ -3317,6 +3352,9 @@ function setLogMode(mode) {
     renderPlanBanner();
   }
   if (mode === 'cal') renderCalendar();
+  const help = document.getElementById('format-help');
+  help.style.display = mode === 'paste' || mode === 'raw' ? 'block' : 'none';
+  help.open = mode === 'paste';
 }
 
 function refreshBuilderSuggestions() {

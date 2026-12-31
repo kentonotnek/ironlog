@@ -13,15 +13,27 @@
   try {
     // ── Fresh load (no saved data): Build is the default, Import is second ──
     const btns = [...document.querySelectorAll('#log-mode-toggle .mode-btn')];
-    eq('toggle order and labels', btns.map(b => b.textContent), ['BUILD', 'IMPORT', 'CALENDAR']);
-    eq('build is active on load', btns.map(b => b.classList.contains('active')), [true, false, false]);
+    eq('toggle order and labels', btns.map(b => b.textContent), ['BUILD', 'IMPORT', 'EDIT LOG', 'CALENDAR']);
+    eq('build is active on load', btns.map(b => b.classList.contains('active')), [true, false, false, false]);
     eq('build shown, import hidden on load', [$('build-mode').style.display, $('paste-mode').style.display], ['block', 'none']);
     eq('date filled with today on load', $('build-date').value, todayLocalISO());
     eq('exercise suggestions ready on load', $('build-ex-suggestions').children.length > 0, true);
     btns[1].click();
-    eq('import shows the paste box and full log', [$('paste-mode').style.display, $('build-mode').style.display, !!$('log-input'), !!$('raw-log')], ['block', 'none', true, true]);
-    eq('import is active after click', btns.map(b => b.classList.contains('active')), [false, true, false]);
+    const seen = id => $(id).offsetParent !== null;
+    eq('import shows the paste box, not the full log', ['log-input', 'raw-log', 'build-ex-input'].map(seen), [true, false, false]);
+    eq('import is active after click', btns.map(b => b.classList.contains('active')), [false, true, false, false]);
+    eq('format help is open on import', [seen('format-help'), $('format-help').open], [true, true]);
+    btns[2].click();
+    eq('edit log shows only the full log', ['log-input', 'raw-log', 'build-ex-input'].map(seen), [false, true, false]);
+    eq('format help is there but folded', [seen('format-help'), $('format-help').open], [true, false]);
     btns[0].click();
+    eq('no format help on build', seen('format-help'), false);
+
+    // The examples in the format help, and the import box's own, must really work
+    const help = parseSessions([...document.querySelectorAll('#format-help dt')].map(d => d.textContent).join('\n'));
+    eq('format help examples parse as described', [help.length, help[0].date, help[0].blocks.map(b => [b.names, b.rows.length, b.note || ''])],
+      [1, '2026-06-27', [[['Dips'], 6, 'felt strong'], [['Dips', 'Pullup'], 1, '']]]);
+    eq('import example parses', parseSessions($('log-input').placeholder).map(s => [s.date, s.blocks.map(b => b.rows.length)]), [['2026-06-27', [2, 1]]]);
 
     // ── Recent workouts ──
     eq('recent box sits between exercise input and entries',
