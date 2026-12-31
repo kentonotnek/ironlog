@@ -25,7 +25,7 @@
       if (err) throw new Error(err);
       return (await native('saveFile', { name, type })).saved;
     },
-    theme: light => { native('theme', { light }).catch(() => {}); },
+    theme: (light, background) => { native('theme', { light, background }).catch(() => {}); },
   };
 
   // Android's web view has no screen wake lock of its own
